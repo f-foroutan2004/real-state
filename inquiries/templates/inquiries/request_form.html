@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>درخواست بازدید ملک</title>
+</head>
+<body>
+
+    <h1>درخواست بازدید</h1>
+
+    <h3>{{ property.title }}</h3>
+    <p>{{ property.city }} - {{ property.address }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">ثبت درخواست بازدید</button>
+    </form>
+
+    <a href="{% url 'property_detail' property.pk %}">
+        بازگشت به جزئیات ملک
+    </a>
+
+</body>
+</html>

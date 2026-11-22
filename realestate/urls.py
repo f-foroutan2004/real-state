@@ -17,10 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from accounts import views as account_views
+from inquiries import views as inquiry_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
     path('', account_views.home_view, name='home'),
     path('properties/', include('properties.urls')),
+    path('inquiries/', include('inquiries.urls')),
 ]

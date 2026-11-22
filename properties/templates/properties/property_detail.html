@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -48,17 +47,29 @@
 
     {% if user.is_authenticated and user == property.owner and user.role == 'agent' %}
 
-    <a href="{% url 'property_edit' property.pk %}">
-        ویرایش ملک
-    </a>
+        <br><br>
 
-    <br><br>
+        <a href="{% url 'property_edit' property.pk %}">
+            ویرایش ملک
+        </a>
 
-    <a href="{% url 'property_delete' property.pk %}">
-        حذف ملک
-    </a>
+        <br><br>
 
-{% endif %}
+        <a href="{% url 'property_delete' property.pk %}">
+            حذف ملک
+        </a>
+
+    {% endif %}
+
+    {% if user.is_authenticated and user.role == 'customer' %}
+
+        <br><br>
+
+        <a href="{% url 'request_create' property.pk %}">
+            درخواست بازدید این ملک
+        </a>
+
+    {% endif %}
 
 </body>
 </html>

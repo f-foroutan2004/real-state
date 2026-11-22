@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -15,6 +14,46 @@
         نوع حساب کاربری:
         {{ user.get_role_display }}
     </p>
+
+    <hr>
+
+    {% if user.role == 'agent' %}
+
+        <h2>پنل مشاور املاک</h2>
+
+        <a href="{% url 'property_create' %}">
+            ثبت ملک جدید
+        </a>
+
+        <br><br>
+
+        <a href="{% url 'property_list' %}">
+            مشاهده لیست املاک
+        </a>
+
+        <br><br>
+
+        <a href="{% url 'request_list' %}">
+            مشاهده درخواست‌های بازدید
+        </a>
+
+    {% elif user.role == 'customer' %}
+
+    <h2>پنل کاربر</h2>
+
+    <a href="{% url 'property_list' %}">
+        مشاهده و جستجوی املاک
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'my_requests' %}">
+        مشاهده وضعیت درخواست‌های بازدید من
+    </a>
+
+{% endif %}
+
+    <hr>
 
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
