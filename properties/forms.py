@@ -30,3 +30,6 @@ class PropertyForm(forms.ModelForm):
             'city': 'شهر',
             'amenities': 'امکانات',
         }
+        widgets = {
+    'amenities': forms.CheckboxSelectMultiple(),
+}

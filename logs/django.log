@@ -1,0 +1,109 @@
+2026-12-04 23:19:27,020 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:19:43,715 - INFO - django.server - "GET /properties/?city=tbz&status=&min_price=&max_price=&min_area=&max_area=&rooms= HTTP/1.1" 200 5957
+2026-12-04 23:20:24,766 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\properties\views.py changed, reloading.
+2026-12-04 23:20:25,822 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:21:20,077 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\properties\views.py changed, reloading.
+2026-12-04 23:21:21,118 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:21:27,301 - INFO - django.server - "GET /properties/?city=tbz&status=&min_price=&max_price=&min_area=&max_area=&rooms= HTTP/1.1" 200 5957
+2026-12-04 23:21:30,053 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 5954
+2026-12-04 23:21:30,589 - INFO - django.server - "GET /properties/add/ HTTP/1.1" 200 8648
+2026-12-04 23:21:31,493 - INFO - django.server - "GET /properties/add/ HTTP/1.1" 200 8648
+2026-12-04 23:22:06,393 - INFO - properties.views - Property created: ID=9 by user ID=8
+2026-12-04 23:22:06,395 - INFO - django.server - "POST /properties/add/ HTTP/1.1" 302 0
+2026-12-04 23:22:06,454 - INFO - django.server - "GET / HTTP/1.1" 200 5079
+2026-12-04 23:22:11,254 - INFO - django.server - "GET /inquiries/my-requests/ HTTP/1.1" 200 4578
+2026-12-04 23:22:11,895 - INFO - django.server - "GET /properties/add/ HTTP/1.1" 200 8648
+2026-12-04 23:22:13,861 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 6345
+2026-12-04 23:22:16,030 - INFO - django.server - "GET /properties/9/ HTTP/1.1" 200 5490
+2026-12-04 23:22:18,060 - INFO - django.server - "GET /properties/9/edit/ HTTP/1.1" 200 8870
+2026-12-04 23:22:24,833 - INFO - properties.views - Property updated: ID=9 by user ID=8
+2026-12-04 23:22:24,836 - INFO - django.server - "POST /properties/9/edit/ HTTP/1.1" 302 0
+2026-12-04 23:22:24,895 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 6575
+2026-12-04 23:22:29,569 - INFO - django.server - "GET /properties/8/ HTTP/1.1" 200 5155
+2026-12-04 23:22:30,626 - INFO - django.server - "GET /properties/8/delete/ HTTP/1.1" 200 4758
+2026-12-04 23:22:31,584 - INFO - properties.views - Property deleted: ID=8 by user ID=8
+2026-12-04 23:22:31,602 - INFO - django.server - "POST /properties/8/delete/ HTTP/1.1" 302 0
+2026-12-04 23:22:31,792 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 6179
+2026-12-04 23:23:44,296 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\inquiries\views.py changed, reloading.
+2026-12-04 23:23:45,567 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:24:37,627 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\accounts\views.py changed, reloading.
+2026-12-04 23:24:38,849 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:25:39,037 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\accounts\apps.py changed, reloading.
+2026-12-04 23:25:40,070 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:26:15,522 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\realestate\settings.py changed, reloading.
+2026-12-04 23:26:16,367 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:26:25,014 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\realestate\settings.py changed, reloading.
+2026-12-04 23:26:25,851 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:26:29,411 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\realestate\settings.py changed, reloading.
+2026-12-04 23:26:30,482 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:26:33,202 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 5951
+2026-12-04 23:26:36,402 - INFO - accounts.signals - User logged out: user ID=8
+2026-12-04 23:26:36,416 - INFO - django.server - "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-04 23:26:36,450 - INFO - django.server - "GET /accounts/login/ HTTP/1.1" 200 4384
+2026-12-04 23:26:47,053 - INFO - django.server - "GET /accounts/login/ HTTP/1.1" 200 4384
+2026-12-04 23:38:34,725 - INFO - accounts.signals - User logged in: user ID=7
+2026-12-04 23:38:34,728 - INFO - django.server - "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-04 23:38:34,910 - INFO - django.server - "GET / HTTP/1.1" 200 4719
+2026-12-04 23:38:38,927 - INFO - accounts.signals - User logged out: user ID=7
+2026-12-04 23:38:38,942 - INFO - django.server - "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-04 23:38:38,951 - INFO - django.server - "GET /accounts/login/ HTTP/1.1" 200 4384
+2026-12-04 23:38:43,349 - INFO - accounts.signals - User logged in: user ID=7
+2026-12-04 23:38:43,353 - INFO - django.server - "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-04 23:38:43,414 - INFO - django.server - "GET / HTTP/1.1" 200 4719
+2026-12-04 23:38:46,554 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 5882
+2026-12-04 23:38:52,659 - INFO - django.server - "GET /properties/?city=tbz&status=&min_price=&max_price=&min_area=&max_area=&rooms= HTTP/1.1" 200 5885
+2026-12-04 23:38:59,101 - INFO - django.server - "GET /properties/?city=tehran&status=&min_price=&max_price=&min_area=&max_area=&rooms= HTTP/1.1" 200 5574
+2026-12-04 23:39:04,172 - INFO - django.server - "GET /properties/?city=&status=&min_price=&max_price=&min_area=&max_area=&rooms= HTTP/1.1" 200 5885
+2026-12-04 23:39:10,484 - INFO - django.server - "GET /properties/9/ HTTP/1.1" 200 5367
+2026-12-04 23:39:14,297 - INFO - django.server - "GET /inquiries/property/9/request/ HTTP/1.1" 200 5109
+2026-12-04 23:39:21,177 - INFO - inquiries.views - Visit request created: ID=4, property ID=9, customer ID=7
+2026-12-04 23:39:21,179 - INFO - django.server - "POST /inquiries/property/9/request/ HTTP/1.1" 302 0
+2026-12-04 23:39:21,254 - INFO - django.server - "GET /properties/9/ HTTP/1.1" 200 5616
+2026-12-04 23:39:29,882 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 5885
+2026-12-04 23:39:32,569 - INFO - django.server - "GET /inquiries/my-requests/customer/ HTTP/1.1" 200 4839
+2026-12-04 23:39:34,300 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 5885
+2026-12-04 23:39:35,083 - INFO - django.server - "GET / HTTP/1.1" 200 4719
+2026-12-04 23:39:37,907 - INFO - django.server - "GET /inquiries/my-requests/customer/ HTTP/1.1" 200 4839
+2026-12-04 23:39:42,131 - INFO - accounts.signals - User logged out: user ID=7
+2026-12-04 23:39:42,144 - INFO - django.server - "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-04 23:39:42,152 - INFO - django.server - "GET /accounts/login/ HTTP/1.1" 200 4384
+2026-12-04 23:39:47,724 - INFO - accounts.signals - User logged in: user ID=8
+2026-12-04 23:39:47,727 - INFO - django.server - "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-04 23:39:47,785 - INFO - django.server - "GET / HTTP/1.1" 200 4851
+2026-12-04 23:39:49,855 - INFO - django.server - "GET /inquiries/my-requests/ HTTP/1.1" 200 5404
+2026-12-04 23:39:52,631 - INFO - inquiries.views - Visit request status updated: request ID=4, status=approved, agent ID=8
+2026-12-04 23:39:52,633 - INFO - django.server - "POST /inquiries/4/approve/ HTTP/1.1" 302 0
+2026-12-04 23:39:52,723 - INFO - django.server - "GET /inquiries/my-requests/ HTTP/1.1" 200 5045
+2026-12-04 23:39:55,713 - INFO - django.server - "GET /properties/add/ HTTP/1.1" 200 8648
+2026-12-04 23:39:56,878 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 5954
+2026-12-04 23:39:59,653 - INFO - django.server - "GET /properties/9/ HTTP/1.1" 200 5486
+2026-12-04 23:40:01,978 - INFO - django.server - "GET /properties/9/edit/ HTTP/1.1" 200 8866
+2026-12-04 23:40:08,255 - INFO - properties.views - Property updated: ID=9 by user ID=8
+2026-12-04 23:40:08,256 - INFO - django.server - "POST /properties/9/edit/ HTTP/1.1" 302 0
+2026-12-04 23:40:08,323 - INFO - django.server - "GET /properties/ HTTP/1.1" 200 6188
+2026-12-04 23:40:10,152 - INFO - django.server - "GET / HTTP/1.1" 200 4851
+2026-12-04 23:40:16,374 - INFO - accounts.signals - User logged out: user ID=8
+2026-12-04 23:40:16,389 - INFO - django.server - "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-04 23:40:16,399 - INFO - django.server - "GET /accounts/login/ HTTP/1.1" 200 4384
+2026-12-04 23:40:29,629 - INFO - django.server - "GET /accounts/register/ HTTP/1.1" 200 6127
+2026-12-04 23:41:00,487 - INFO - django.server - "POST /accounts/register/ HTTP/1.1" 200 6337
+2026-12-04 23:41:14,475 - INFO - accounts.views - New user registered: user ID=9, role=customer
+2026-12-04 23:41:14,477 - INFO - django.server - "POST /accounts/register/ HTTP/1.1" 302 0
+2026-12-04 23:41:14,487 - INFO - django.server - "GET /accounts/login/ HTTP/1.1" 200 4623
+2026-12-04 23:41:24,683 - INFO - accounts.signals - User logged in: user ID=9
+2026-12-04 23:41:24,688 - INFO - django.server - "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-04 23:41:24,762 - INFO - django.server - "GET / HTTP/1.1" 200 4717
+2026-12-04 23:43:09,389 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\accounts\apps.py changed, reloading.
+2026-12-04 23:43:10,561 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:43:21,149 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\realestate\settings.py changed, reloading.
+2026-12-04 23:43:22,287 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:43:45,599 - INFO - django.utils.autoreload - Watching for file changes with StatReloader
+2026-12-04 23:43:52,546 - INFO - django.server - "GET / HTTP/1.1" 200 4717
+2026-12-04 23:43:55,715 - INFO - accounts.signals - User logged out: user ID=9
+2026-12-04 23:43:55,731 - INFO - django.server - "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-04 23:43:55,753 - INFO - django.server - "GET /accounts/login/ HTTP/1.1" 200 4384
+2026-12-04 23:43:58,261 - INFO - accounts.signals - User logged in: user ID=9
+2026-12-04 23:43:58,267 - INFO - django.server - "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-04 23:43:58,329 - INFO - django.server - "GET / HTTP/1.1" 200 4717
+2026-12-04 23:46:22,421 - INFO - django.utils.autoreload - C:\Users\HAMTA\OneDrive\Documents\myCodes\vsCode\real-state\accounts\signals.py changed, reloading.
+2026-12-04 23:46:23,538 - INFO - django.utils.autoreload - Watching for file changes with StatReloader

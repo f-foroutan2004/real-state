@@ -1,21 +1,25 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <title>ورود</title>
-  </head>
-  <body>
-    <h1>ورود به حساب کاربری</h1>
 
-    <form method="POST">
-      {% csrf_token %} {{ form.as_p }}
+{% extends 'base.html' %}
 
-      <button type="submit">ورود</button>
-    </form>
+{% block title %}
+ورود
+{% endblock %}
 
-    <p>
-      حساب کاربری ندارید؟
-      <a href="{% url 'register' %}">ثبت نام</a>
-    </p>
-  </body>
-</html>
+{% block content %}
+
+<h1>ورود به حساب کاربری</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">ورود</button>
+</form>
+
+<p>
+    حساب کاربری ندارید؟
+    <a href="{% url 'register' %}">ثبت نام</a>
+</p>
+
+{% endblock %}

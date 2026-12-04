@@ -1,8 +1,25 @@
 from django.db import models
 from django.conf import settings
 
+class PropertyRequestManager(models.Manager):
+
+    def pending(self):
+        return self.filter(status='pending')
+
+    def approved(self):
+        return self.filter(status='approved')
+
+    def rejected(self):
+        return self.filter(status='rejected')
+
+    def for_agent(self, agent):
+        return self.filter(property__owner=agent)
+
+    def for_customer(self, customer):
+        return self.filter(user=customer)
 
 class PropertyRequest(models.Model):
+    objects = PropertyRequestManager()
 
     STATUS_CHOICES = (
         ('pending', 'Pending'),

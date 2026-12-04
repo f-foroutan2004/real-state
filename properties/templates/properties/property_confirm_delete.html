@@ -1,27 +1,29 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>حذف ملک</title>
-</head>
-<body>
 
-    <h1>حذف ملک</h1>
+{% extends 'base.html' %}
 
-    <p>
-        آیا مطمئن هستید که می‌خواهید ملک
-        «{{ property.title }}»
-        را حذف کنید؟
-    </p>
+{% block title %}
+حذف ملک
+{% endblock %}
 
-    <form method="POST">
-        {% csrf_token %}
-        <button type="submit">بله، حذف شود</button>
-    </form>
+{% block content %}
 
-    <a href="{% url 'property_detail' property.pk %}">
-        انصراف
-    </a>
+<h1>حذف ملک</h1>
 
-</body>
-</html>
+<p>
+    آیا مطمئن هستید که می‌خواهید ملک
+    «{{ property.title }}»
+    را حذف کنید؟
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">بله، حذف شود</button>
+</form>
+
+<br>
+
+<a href="{% url 'property_detail' property.pk %}">
+    انصراف
+</a>
+
+{% endblock %}

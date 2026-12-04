@@ -1,43 +1,44 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>صفحه اصلی</title>
-</head>
-<body>
 
-    <h1>به سامانه مدیریت املاک خوش آمدید</h1>
+{% extends 'base.html' %}
 
-    <h3>سلام {{ user.first_name|default:user.username }} عزیز!</h3>
+{% block title %}
+صفحه اصلی
+{% endblock %}
 
-    <p>
-        نوع حساب کاربری:
-        {{ user.get_role_display }}
-    </p>
+{% block content %}
 
-    <hr>
+<h1>به سامانه مدیریت املاک خوش آمدید</h1>
 
-    {% if user.role == 'agent' %}
+<h3>سلام {{ user.first_name|default:user.username }} عزیز!</h3>
 
-        <h2>پنل مشاور املاک</h2>
+<p>
+    نوع حساب کاربری:
+    {{ user.get_role_display }}
+</p>
 
-        <a href="{% url 'property_create' %}">
-            ثبت ملک جدید
-        </a>
+<hr>
 
-        <br><br>
+{% if user.role == 'agent' %}
 
-        <a href="{% url 'property_list' %}">
-            مشاهده لیست املاک
-        </a>
+    <h2>پنل مشاور املاک</h2>
 
-        <br><br>
+    <a href="{% url 'property_create' %}">
+        ثبت ملک جدید
+    </a>
 
-        <a href="{% url 'request_list' %}">
-            مشاهده درخواست‌های بازدید
-        </a>
+    <br><br>
 
-    {% elif user.role == 'customer' %}
+    <a href="{% url 'property_list' %}">
+        مشاهده لیست املاک
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'request_list' %}">
+        مشاهده درخواست‌های بازدید
+    </a>
+
+{% elif user.role == 'customer' %}
 
     <h2>پنل کاربر</h2>
 
@@ -53,12 +54,4 @@
 
 {% endif %}
 
-    <hr>
-
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">خروج از حساب</button>
-    </form>
-
-</body>
-</html>
+{% endblock %}

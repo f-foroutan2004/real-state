@@ -1,89 +1,91 @@
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>فهرست املاک</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-    <h1>فهرست املاک</h1>
+{% block title %}
+لیست املاک
+{% endblock %}
 
-    <h2>جست‌وجو و فیلتر</h2>
+{% block content %}
+{% if last_city %}
+    <p>آخرین شهر جست‌وجوشده شما: {{ last_city }}</p>
+{% endif %}
 
-    <form method="GET">
+<h1>فهرست املاک</h1>
 
-        <label>شهر:</label>
-        <input type="text" name="city">
+<h2>جست‌وجو و فیلتر</h2>
 
-        <br><br>
+<form method="GET">
 
-        <label>نوع معامله:</label>
-        <select name="status">
-            <option value="">همه</option>
-            <option value="sale">فروش</option>
-            <option value="rent">اجاره</option>
-        </select>
+    <label>شهر:</label>
+    <input type="text" name="city" value="{{ request.GET.city }}">
 
-        <br><br>
+    <br><br>
 
-        <label>حداقل قیمت:</label>
-        <input type="number" name="min_price">
+    <label>نوع معامله:</label>
+    <select name="status">
+        <option value="">همه</option>
+        <option value="sale" {% if request.GET.status == 'sale' %}selected{% endif %}>فروش</option>
+        <option value="rent" {% if request.GET.status == 'rent' %}selected{% endif %}>اجاره</option>
+    </select>
 
-        <label>حداکثر قیمت:</label>
-        <input type="number" name="max_price">
+    <br><br>
 
-        <br><br>
+    <label>حداقل قیمت:</label>
+    <input type="number" name="min_price" value="{{ request.GET.min_price }}">
 
-        <label>حداقل متراژ:</label>
-        <input type="number" name="min_area">
+    <label>حداکثر قیمت:</label>
+    <input type="number" name="max_price" value="{{ request.GET.max_price }}">
 
-        <label>حداکثر متراژ:</label>
-        <input type="number" name="max_area">
+    <br><br>
 
-        <br><br>
+    <label>حداقل متراژ:</label>
+    <input type="number" name="min_area" value="{{ request.GET.min_area }}">
 
-        <label>تعداد اتاق:</label>
-        <input type="number" name="rooms">
+    <label>حداکثر متراژ:</label>
+    <input type="number" name="max_area" value="{{ request.GET.max_area }}">
 
-        <br><br>
+    <br><br>
 
-        <button type="submit">جست‌وجو</button>
+    <label>تعداد اتاق:</label>
+    <input type="number" name="rooms" value="{{ request.GET.rooms }}">
 
-        <a href="{% url 'property_list' %}">پاک کردن فیلترها</a>
+    <br><br>
 
-    </form>
+    <button type="submit">جست‌وجو</button>
 
-    <hr>
+    <a href="{% url 'property_list' %}">پاک کردن فیلترها</a>
 
-    <h2>نتایج جست‌وجو</h2>
+</form>
 
-    {% for property in properties %}
+<hr>
 
-        <div>
-            <h3>{{ property.title }}</h3>
+<h2>نتایج جست‌وجو</h2>
 
-            <p>شهر: {{ property.city }}</p>
-            <p>نوع ملک: {{ property.get_property_type_display }}</p>
-            <p>نوع معامله: {{ property.get_status_display }}</p>
-            <p>متراژ: {{ property.area }} متر</p>
-            <p>تعداد اتاق: {{ property.rooms }}</p>
-            <p>قیمت: {{ property.price }} تومان</p>
+{% for property in properties %}
 
-            <a href="{% url 'property_detail' property.pk %}">
-                مشاهده جزئیات ملک
-            </a>
+    <div>
+        <h3>{{ property.title }}</h3>
 
-            <hr>
-        </div>
+        <p>شهر: {{ property.city }}</p>
+        <p>نوع ملک: {{ property.get_property_type_display }}</p>
+        <p>نوع معامله: {{ property.get_status_display }}</p>
+        <p>متراژ: {{ property.area }} متر</p>
+        <p>تعداد اتاق: {{ property.rooms }}</p>
+        <p>قیمت: {{ property.price }} تومان</p>
 
-    {% empty %}
+        <a href="{% url 'property_detail' property.pk %}">
+            مشاهده جزئیات ملک
+        </a>
 
-        <p>ملکی با مشخصات موردنظر پیدا نشد.</p>
+        <hr>
+    </div>
 
-    {% endfor %}
+{% empty %}
 
-    <a href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
+    <p>ملکی با مشخصات موردنظر پیدا نشد.</p>
 
-</body>
-</html>
+{% endfor %}
+
+<a href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
+
+{% endblock %}

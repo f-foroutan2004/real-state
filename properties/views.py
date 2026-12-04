@@ -1,11 +1,14 @@
-from django.shortcuts import render, redirect
+
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 
 from .forms import PropertyForm
 from .models import Property
 
-from django.shortcuts import get_object_or_404
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 @login_required
@@ -13,6 +16,10 @@ def property_create_view(request):
 
     if request.user.role != 'agent':
         messages.error(request, 'فقط مشاور املاک می‌تواند ملک ثبت کند.')
+        logger.warning(
+            "Unauthorized property creation attempt by user ID=%s",
+            request.user.id
+        )
         return redirect('home')
 
     if request.method == 'POST':
@@ -23,6 +30,12 @@ def property_create_view(request):
             property.owner = request.user
             property.save()
             form.save_m2m()
+
+            logger.info(
+                "Property created: ID=%s by user ID=%s",
+                property.id,
+                request.user.id
+            )
 
             messages.success(request, 'ملک با موفقیت ثبت شد.')
             return redirect('home')
@@ -38,45 +51,39 @@ def property_create_view(request):
 
 
 def property_list_view(request):
-    properties = Property.objects.all().order_by('-id')
 
-    city = request.GET.get('city')
-    status = request.GET.get('status')
-    min_price = request.GET.get('min_price')
-    max_price = request.GET.get('max_price')
-    min_area = request.GET.get('min_area')
-    max_area = request.GET.get('max_area')
-    rooms = request.GET.get('rooms')
+    filters = request.GET
 
-    if city:
-        properties = properties.filter(city__icontains=city)
+    if filters:
+        request.session['last_search'] = filters.dict()
 
-    if status:
-        properties = properties.filter(status=status)
+    saved_filters = request.session.get('last_search', {})
 
-    if min_price:
-        properties = properties.filter(price__gte=min_price)
+    properties = Property.objects.with_filters(
+        filters if filters else saved_filters
+    ).order_by('-id')
 
-    if max_price:
-        properties = properties.filter(price__lte=max_price)
-
-    if min_area:
-        properties = properties.filter(area__gte=min_area)
-
-    if max_area:
-        properties = properties.filter(area__lte=max_area)
-
-    if rooms:
-        properties = properties.filter(rooms=rooms)
-
-    return render(
+    response = render(
         request,
         'properties/property_list.html',
-        {'properties': properties}
+        {
+            'properties': properties,
+            'last_city': request.COOKIES.get('last_city', '')
+        }
     )
+
+    if filters.get('city'):
+        response.set_cookie(
+            'last_city',
+            filters.get('city'),
+            max_age=60 * 60 * 24 * 30
+        )
+
+    return response
 
 
 def property_detail_view(request, pk):
+
     property = get_object_or_404(Property, pk=pk)
 
     return render(
@@ -85,11 +92,16 @@ def property_detail_view(request, pk):
         {'property': property}
     )
 
+
 @login_required
 def property_edit_view(request, pk):
 
     if request.user.role != 'agent':
         messages.error(request, 'فقط مشاور املاک اجازه ویرایش ملک را دارد.')
+        logger.warning(
+            "Unauthorized property edit attempt by user ID=%s",
+            request.user.id
+        )
         return redirect('home')
 
     property = get_object_or_404(
@@ -103,6 +115,13 @@ def property_edit_view(request, pk):
 
         if form.is_valid():
             form.save()
+
+            logger.info(
+                "Property updated: ID=%s by user ID=%s",
+                property.id,
+                request.user.id
+            )
+
             messages.success(request, 'ملک با موفقیت ویرایش شد.')
             return redirect('property_list')
 
@@ -115,11 +134,16 @@ def property_edit_view(request, pk):
         {'form': form}
     )
 
+
 @login_required
 def property_delete_view(request, pk):
 
     if request.user.role != 'agent':
         messages.error(request, 'فقط مشاور املاک اجازه حذف ملک را دارد.')
+        logger.warning(
+            "Unauthorized property deletion attempt by user ID=%s",
+            request.user.id
+        )
         return redirect('home')
 
     property = get_object_or_404(
@@ -129,6 +153,13 @@ def property_delete_view(request, pk):
     )
 
     if request.method == 'POST':
+
+        logger.info(
+            "Property deleted: ID=%s by user ID=%s",
+            property.id,
+            request.user.id
+        )
+
         property.delete()
         messages.success(request, 'ملک با موفقیت حذف شد.')
         return redirect('property_list')

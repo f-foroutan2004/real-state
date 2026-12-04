@@ -1,49 +1,50 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>درخواست‌های بازدید من</title>
-</head>
-<body>
 
-    <h1>درخواست‌های بازدید من</h1>
+{% extends 'base.html' %}
+
+{% block title %}
+درخواست‌های بازدید من
+{% endblock %}
+
+{% block content %}
+
+<h1>درخواست‌های بازدید من</h1>
+
+<hr>
+
+{% for req in requests %}
+
+    <div>
+        <h3>{{ req.property.title }}</h3>
+
+        <p>تاریخ بازدید پیشنهادی: {{ req.visit_date }}</p>
+
+        <p>پیام من: {{ req.message|default:"پیامی ثبت نکرده‌اید." }}</p>
+
+        <p>
+            وضعیت درخواست:
+
+            {% if req.status == 'pending' %}
+                🟡 در انتظار بررسی
+            {% elif req.status == 'approved' %}
+                🟢 تأیید شده
+            {% elif req.status == 'rejected' %}
+                🔴 رد شده
+            {% endif %}
+        </p>
+
+        <a href="{% url 'property_detail' req.property.pk %}">
+            مشاهده ملک
+        </a>
+    </div>
 
     <hr>
 
-    {% for req in requests %}
+{% empty %}
 
-        <div>
-            <h3>{{ req.property.title }}</h3>
+    <p>شما هنوز هیچ درخواست بازدید ثبت نکرده‌اید.</p>
 
-            <p>تاریخ بازدید پیشنهادی: {{ req.visit_date }}</p>
+{% endfor %}
 
-            <p>پیام من: {{ req.message|default:"پیامی ثبت نکرده‌اید." }}</p>
+<a href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
 
-            <p>
-                وضعیت درخواست:
-                {% if req.status == 'pending' %}
-                    🟡 در انتظار بررسی
-                {% elif req.status == 'approved' %}
-                    🟢 تأیید شده
-                {% elif req.status == 'rejected' %}
-                    🔴 رد شده
-                {% endif %}
-            </p>
-
-            <a href="{% url 'property_detail' req.property.pk %}">
-                مشاهده ملک
-            </a>
-        </div>
-
-        <hr>
-
-    {% empty %}
-
-        <p>شما هنوز هیچ درخواست بازدید ثبت نکرده‌اید.</p>
-
-    {% endfor %}
-
-    <a href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
-
-</body>
-</html>
+{% endblock %}

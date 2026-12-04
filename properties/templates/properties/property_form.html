@@ -1,35 +1,42 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>
-        {% if form.instance.pk %}ویرایش ملک{% else %}ثبت ملک جدید{% endif %}
-    </title>
-</head>
-<body>
 
-    <h1>
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}
+        ویرایش ملک
+    {% else %}
+        ثبت ملک جدید
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<h1>
+    {% if form.instance.pk %}
+        ویرایش ملک
+    {% else %}
+        ثبت ملک جدید
+    {% endif %}
+</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
         {% if form.instance.pk %}
-            ویرایش ملک
+            ذخیره تغییرات
         {% else %}
-            ثبت ملک جدید
+            ثبت ملک
         {% endif %}
-    </h1>
+    </button>
+</form>
 
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
+<br>
 
-        <button type="submit">
-            {% if form.instance.pk %}
-                ذخیره تغییرات
-            {% else %}
-                ثبت ملک
-            {% endif %}
-        </button>
-    </form>
+<a href="{% url 'property_list' %}">
+    بازگشت به فهرست املاک
+</a>
 
-    <a href="{% url 'property_list' %}">بازگشت به فهرست املاک</a>
-
-</body>
-</html>
+{% endblock %}

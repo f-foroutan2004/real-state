@@ -1,54 +1,54 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>درخواست‌های بازدید</title>
-</head>
-<body>
 
-    <h1>درخواست‌های بازدید املاک من</h1>
+{% extends 'base.html' %}
+
+{% block title %}
+درخواست‌های بازدید
+{% endblock %}
+
+{% block content %}
+
+<h1>درخواست‌های بازدید املاک من</h1>
+
+<hr>
+
+{% for req in requests %}
+
+    <div>
+
+        <h3>{{ req.property.title }}</h3>
+
+        <p>نام درخواست‌دهنده: {{ req.user.username }}</p>
+
+        <p>تاریخ بازدید پیشنهادی: {{ req.visit_date }}</p>
+
+        <p>پیام: {{ req.message|default:"پیامی ثبت نشده است." }}</p>
+
+        <p>وضعیت درخواست: {{ req.get_status_display }}</p>
+
+        {% if req.status == 'pending' %}
+
+            <form method="POST" action="{% url 'request_approve' req.pk %}">
+                {% csrf_token %}
+                <button type="submit">تأیید درخواست</button>
+            </form>
+
+            <form method="POST" action="{% url 'request_reject' req.pk %}">
+                {% csrf_token %}
+                <button type="submit">رد درخواست</button>
+            </form>
+
+        {% endif %}
+
+    </div>
 
     <hr>
 
-    {% for req in requests %}
+{% empty %}
 
-        <div>
+    <p>هنوز هیچ درخواست بازدیدی ثبت نشده است.</p>
 
-            <h3>{{ req.property.title }}</h3>
+{% endfor %}
 
-            <p>نام درخواست‌دهنده: {{ req.user.username }}</p>
+<a href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
 
-            <p>تاریخ بازدید پیشنهادی: {{ req.visit_date }}</p>
-
-            <p>پیام: {{ req.message|default:"پیامی ثبت نشده است." }}</p>
-
-            <p>وضعیت درخواست: {{ req.get_status_display }}</p>
-
-            {% if req.status == 'pending' %}
-
-                <form method="POST" action="{% url 'request_approve' req.pk %}">
-                    {% csrf_token %}
-                    <button type="submit">تأیید درخواست</button>
-                </form>
-
-                <form method="POST" action="{% url 'request_reject' req.pk %}">
-                    {% csrf_token %}
-                    <button type="submit">رد درخواست</button>
-                </form>
-
-            {% endif %}
-
-        </div>
-
-        <hr>
-
-    {% empty %}
-
-        <p>هنوز هیچ درخواست بازدیدی ثبت نشده است.</p>
-
-    {% endfor %}
-
-    <a href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
-
-</body>
-</html>
+{% endblock %}
